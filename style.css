@@ -1,0 +1,85 @@
+/* Oz-Informatique : couleurs et lettres reprises de la carte de visite */
+@font-face{font-family:Michroma;src:url(michroma.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(source-serif-4.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{color-scheme:dark;--nuit:#020c11;--marine:#0b2a55;--cyan:#2cbfd9;--menthe:#bdeee6;--acier:#a9b4ba;--blanc:#f4fafb;
+--titre:Michroma,"Arial Black",sans-serif;--texte:"Source Serif 4",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--nuit);color:var(--blanc);font:18px/1.6 var(--texte);overflow-x:clip}
+a{color:var(--cyan);text-underline-offset:.2em}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--menthe);outline-offset:4px}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+h1,h2{font-weight:500;line-height:1.1;text-wrap:balance}
+p{max-width:62ch;text-wrap:pretty}
+.saut{position:absolute;left:-999px}.saut:focus{left:16px;top:16px;z-index:20;background:var(--menthe);color:var(--nuit);padding:10px 16px}
+
+.haut{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:8px clamp(16px,3vw,44px);background:#020c11e6}
+.marque{font:400 clamp(14px,1.5vw,21px)/1 var(--titre);color:var(--cyan);text-decoration:none;text-transform:uppercase;white-space:nowrap}
+.marque b{font-weight:400;font-size:1.28em}
+.haut nav{display:flex;align-items:center;gap:28px}
+.haut nav a{color:var(--blanc);text-decoration:none;white-space:nowrap}
+.haut nav a:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 22px;border-radius:99px;background:var(--cyan);color:var(--nuit)!important;font-weight:650;text-decoration:none!important}
+.btn:hover{background:var(--menthe)}
+.btn.creux{background:none;color:var(--blanc)!important;box-shadow:inset 0 0 0 2px var(--cyan)}
+.btn.creux:hover{background:var(--marine)}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+
+/* Le bouton de la carte : il reste a l'ecran et pointe le service lu */
+.duo{display:grid;grid-template-columns:minmax(0,50vw) minmax(0,1fr)}
+.cadran{position:sticky;top:0;height:100svh;margin-top:-64px;padding-top:64px;
+background:linear-gradient(90deg,#0000 0 9%,#2467a83d 9.4% 11%,#0000 13% 22%,#2467a852 22.3% 23.2%,#0000 26% 38%,#1c8fa829 38.4% 41%,#0000 44%),linear-gradient(100deg,var(--marine),#052334 45%,var(--nuit) 88%)}
+.cadran svg{display:block;width:100%;height:100%}
+.cadran text.s{font:400 31px var(--texte);fill:#d5e2e6;transition:fill .2s}
+.cadran a:hover .s,.cadran a:focus-visible .s{fill:var(--blanc);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.cadran a:focus-visible{outline:none}
+.cadran a[aria-current] .s{fill:var(--cyan);font-weight:650}
+.aiguille{transform-origin:190px 380px;transform:rotate(var(--a,0deg));transition:transform .55s cubic-bezier(.3,1.35,.5,1)}
+.binaire{font:15px var(--texte);letter-spacing:5px;fill:#5f98a5}
+
+.recit{padding:0 clamp(20px,5vw,84px) 0 clamp(20px,2vw,32px)}
+.accueil{min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center;padding-block:40px}
+h1{font-size:clamp(36px,4vw,60px)}
+.accueil p{margin-top:24px;font-size:20px;color:#d5e2e6}
+.service{min-height:78svh;padding-block:9vh}
+h2{font-size:clamp(31px,3vw,46px)}
+.service>p{margin-top:18px}
+.service ul{list-style:none;padding:0;margin-top:26px;max-width:60ch}
+.service li{padding:11px 0;border-top:1px solid #21505f}
+.service .demande{display:inline-block;margin-top:22px;padding-block:8px}
+
+.urgence{background:var(--menthe);color:#04222b;padding:clamp(56px,9vw,120px) clamp(20px,6vw,96px)}
+.urgence>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,96px);max-width:1240px;margin:auto}
+.urgence p{margin-top:20px}.urgence a{color:#04485a}
+.urgence ol{padding:0;list-style:none;counter-reset:n}
+.urgence li{counter-increment:n;display:grid;grid-template-columns:52px 1fr;padding:18px 0;border-top:2px solid #04222b}
+.urgence li::before{content:counter(n);font:400 24px/1.3 var(--titre)}
+.urgence li b{display:block;font-size:22px;font-weight:650;line-height:1.3}
+
+.qui{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,6vw,96px);max-width:1240px;margin:auto;padding:clamp(56px,9vw,120px) 20px}
+.qui p{margin-top:20px}
+.qui dl div{padding:14px 0;border-top:1px solid #21505f}
+.qui dt{color:var(--acier);font-size:16px}.qui dd{font-size:20px;line-height:1.4}
+
+.contact{background:linear-gradient(100deg,var(--marine),#07506a 70%,#0b7f93);padding:clamp(56px,9vw,120px) 20px}
+.contact>div{max-width:1200px;margin:auto}
+.contact .tel{display:inline-block;margin-top:26px;font:400 clamp(27px,5.6vw,76px)/1.15 var(--titre);color:var(--blanc);text-decoration:none;white-space:nowrap}
+.contact .tel:hover{color:var(--menthe)}
+.contact .mail{display:block;margin-top:14px;font-size:clamp(18px,2.2vw,28px);color:var(--blanc);overflow-wrap:anywhere}
+
+.bas{display:flex;flex-wrap:wrap;gap:8px 28px;padding:28px clamp(20px,6vw,96px) 84px;font-size:16px;color:var(--acier)}
+.bas a{color:var(--blanc);padding-block:6px}.bas span{padding-block:6px;margin-right:auto}
+
+.legal{max-width:760px;margin:auto;padding:56px 20px 80px}
+.legal h1{font-size:clamp(34px,5vw,50px)}.legal h2{font-size:25px;margin-top:44px}.legal p{margin-top:12px;overflow-wrap:anywhere}
+
+@media(max-width:860px){
+.haut nav a:not(.btn){display:none}.haut .btn{min-height:44px;padding:6px 13px;font-size:15px}.haut{gap:10px}.marque{font-size:clamp(11px,3.5vw,17px)}
+.duo{display:block}
+.cadran{position:static;height:auto;margin:0;padding:0}.cadran svg{height:auto}
+.cadran text.s{font-size:36px}
+.accueil{min-height:0;padding-block:36px 48px}.accueil p{font-size:18px;margin-top:18px}
+.service{min-height:0;padding-block:44px;border-top:1px solid #21505f}
+.urgence>div,.qui{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
